@@ -1,1 +1,10 @@
-const menuToggle=document.getElementById('menuToggle');const mainNav=document.getElementById('mainNav');menuToggle?.addEventListener('click',()=>mainNav.classList.toggle('open'));mainNav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mainNav.classList.remove('open')));document.getElementById('contactForm')?.addEventListener('submit',e=>{e.preventDefault();document.getElementById('formMessage').textContent='درخواست نمایشی ثبت شد. در نسخه اصلی، این فرم به پنل مدیریت آویژه متصل خواهد شد.';});
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const toast=(m)=>{const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2300)};
+$("#catalogBtn").addEventListener("click",()=>$("#mega").classList.toggle("show"));
+document.addEventListener("click",e=>{if(!e.target.closest(".nav-catalog"))$("#mega").classList.remove("show")});
+$(".mobile-menu").addEventListener("click",()=>{$(".head-main").classList.toggle("search-open");$("#searchInput").focus()});
+let cart=0;$$(".add-cart").forEach(b=>b.addEventListener("click",()=>{cart++;$("#cartCount").textContent=String(cart).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);toast("به فهرست درخواست شما اضافه شد.")}));
+$("#cartButton").addEventListener("click",()=>toast(cart?`${cart} مورد در فهرست درخواست شماست.`:"فهرست درخواست شما هنوز خالی است."));
+$$(".tabs button").forEach(b=>b.addEventListener("click",()=>{$$(".tabs button").forEach(x=>x.classList.remove("active"));b.classList.add("active");const f=b.dataset.filter;$$(".product-card").forEach(c=>c.hidden=!(f==="all"||c.dataset.type===f))}));
+$("#searchForm").addEventListener("submit",e=>{e.preventDefault();const q=$("#searchInput").value.trim();if(!q)return;const found=$$(".product-card").filter(c=>c.textContent.includes(q));$$(".product-card").forEach(c=>c.hidden=!c.textContent.includes(q));$("#products").scrollIntoView({behavior:"smooth"});toast(found.length?`${found.length} نتیجه در نمونه محصولات پیدا شد.`:"در نمونه فعلی نتیجه‌ای پیدا نشد.")});
+$("#leadForm").addEventListener("submit",e=>{e.preventDefault();$("#formMessage").textContent="در نسخه نمایشی ارسال واقعی انجام نمی‌شود؛ برای ثبت درخواست با آویژه تماس بگیرید.";toast("فرم نمایشی تکمیل شد؛ اطلاعات ارسال نشده است.")});
